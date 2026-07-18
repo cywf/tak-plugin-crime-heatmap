@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  crime-heatmap:
+    build: .
+    container_name: tak-crime-heatmap
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./certs:/certs:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - tak-network
+networks:
+  tak-network:
+    driver: bridge
